@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Il Bivacco Frasassi — Climbing &amp; Trail Running House a Pierosara, Genga</title>
+<meta name="description" content="B&B in una casa di pietra nel castello di Pierosara, a 3 km dalle Grotte e dalle pareti di Frasassi. Prenota diretto.">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#e8e1d3; --surface:#dbd2c0; --ink:#14211a; --muted:#56635b;
+  --forest:#13291f; --forest-2:#1c3a2c; --accent:#0f7a66; --accent-2:#0b5f4f; --on-dark:#eef1ea;
+  --m:clamp(20px,4vw,64px);
+  --t-small:clamp(.8125rem,.79rem + .1vw,.875rem);
+  --t-body:clamp(1.0625rem,1rem + .25vw,1.1875rem);
+  --t-lead:clamp(1.25rem,1.05rem + .8vw,1.75rem);
+  --t-head:clamp(2.25rem,1.4rem + 3.6vw,4.75rem);
+  --t-giant:clamp(4rem,14vw,14rem);
+  --ease:cubic-bezier(.2,.7,.1,1);
+  --r:14px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--bg)}
+body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Inter","Helvetica Neue",sans-serif;color:var(--ink);font-size:var(--t-body);line-height:1.5;-webkit-font-smoothing:antialiased}
+img{display:block;width:100%;height:100%;object-fit:cover}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+h2{font-size:var(--t-head);font-weight:700;letter-spacing:-.035em;line-height:1}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--accent);color:#fff;text-decoration:none;font:inherit;font-weight:600;padding:16px 28px;border:0;border-radius:999px;cursor:pointer;transition:transform .3s var(--ease),background .3s}
+.btn:hover{transform:translateY(-2px);background:var(--accent-2)}
+.btn:active{transform:translateY(1px)}
+.btn.light{background:#fff;color:var(--ink)}
+.btn.light:hover{background:var(--surface)}
+
+.nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:20px var(--m);color:#fff;transition:background .4s,color .4s,padding .4s}
+.nav.solid{background:var(--bg);color:var(--ink);padding-top:14px;padding-bottom:14px}
+.nav .mark{font-weight:700;text-decoration:none;font-size:1.125rem;letter-spacing:-.02em}
+.nav ul{display:flex;gap:32px;list-style:none;align-items:center}
+.nav ul a:not(.btn){text-decoration:none;font-weight:500;opacity:.85;transition:opacity .2s}
+.nav ul a:not(.btn):hover{opacity:1}
+
+.hero{position:relative;height:260vh;background:var(--forest)}
+.hero-stage{position:sticky;top:0;height:100svh;overflow:hidden}
+#gl,.hero-fallback{position:absolute;inset:0;width:100%;height:100%}
+.hero-fallback{object-fit:cover}
+.hero-shade{position:absolute;inset:0;background:rgba(8,18,13,.28)}
+.hero-title{position:absolute;inset:0;display:grid;place-content:center;text-align:center;color:#fff;padding:0 var(--m);pointer-events:none}
+.hero-title h1{font-size:var(--t-giant);font-weight:700;letter-spacing:-.055em;line-height:.85;white-space:nowrap}
+.hero-title h1 .ch{display:inline-block;will-change:transform,opacity}
+.hero-title p{font-size:var(--t-lead);font-weight:500;margin-top:20px;letter-spacing:-.01em}
+.hero-foot{position:absolute;left:var(--m);right:var(--m);bottom:32px;display:flex;justify-content:space-between;align-items:end;gap:24px;color:#fff}
+.hero-foot p{max-width:34ch}
+.hero-second{position:absolute;inset:0;display:grid;place-content:center;padding:0 var(--m);color:#fff;text-align:center;opacity:0;pointer-events:none}
+.hero-second p{font-size:clamp(1.75rem,1rem + 3vw,3.5rem);font-weight:600;letter-spacing:-.03em;line-height:1.1;max-width:20ch;margin:0 auto}
+.scroll-cue{width:22px;height:36px;border-radius:12px;background:rgba(255,255,255,.25);position:relative}
+.scroll-cue::after{content:"";position:absolute;left:50%;top:8px;width:4px;height:8px;margin-left:-2px;border-radius:2px;background:#fff;animation:cue 1.8s var(--ease) infinite}
+@keyframes cue{0%{transform:translateY(0);opacity:1}80%{transform:translateY(12px);opacity:0}100%{opacity:0}}
+
+section{position:relative}
+.intro{padding:clamp(110px,14vw,200px) var(--m) 0;display:grid;grid-template-columns:repeat(12,1fr);gap:24px}
+.intro h2{grid-column:1/8}
+.intro .lead{grid-column:8/13;align-self:end;font-size:var(--t-lead);line-height:1.4;letter-spacing:-.01em}
+.facts{grid-column:1/13;display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:72px}
+.facts div{background:var(--surface);border-radius:var(--r);padding:28px 28px 32px}
+.facts b{display:block;font-size:clamp(2.25rem,1.5rem + 2.4vw,3.75rem);letter-spacing:-.04em;line-height:1;margin-bottom:10px;font-variant-numeric:tabular-nums;color:var(--accent)}
+
+.cave{height:280vh;margin-top:clamp(110px,14vw,200px)}
+.cave-stage{position:sticky;top:0;height:100svh;overflow:hidden;background:var(--bg)}
+.cave-img{position:absolute;inset:0;clip-path:inset(40% 32% 6% 32% round 50% 50% 0 0 / 40% 40% 0 0);will-change:clip-path}
+.cave-img img{transform:scale(1.3);will-change:transform}
+.cave-dark{position:absolute;inset:0;background:rgba(5,10,8,.45);opacity:0}
+.cave-head{position:absolute;z-index:2;will-change:opacity,transform;left:var(--m);right:var(--m);top:clamp(80px,10vh,120px);display:flex;justify-content:space-between;align-items:start;gap:24px}
+.cave-text{position:absolute;left:var(--m);bottom:clamp(40px,8vh,90px);max-width:560px;color:#fff;opacity:0;transform:translateY(30px)}
+.cave-text h3{font-size:var(--t-head);font-weight:700;letter-spacing:-.035em;line-height:1}
+.cave-text p{margin-top:16px;font-size:var(--t-lead);line-height:1.35}
+.cave-stats{position:absolute;right:var(--m);bottom:clamp(40px,8vh,90px);display:grid;gap:18px;color:#fff;text-align:right;opacity:0}
+.cave-stats b{display:block;font-size:clamp(2rem,1.4rem + 2vw,3.25rem);letter-spacing:-.04em;line-height:1}
+
+.trails{height:var(--track-h,400vh);background:var(--forest);color:var(--on-dark)}
+.trails-stage{position:sticky;top:0;height:100svh;overflow:hidden;display:grid;grid-template-columns:100%;grid-template-rows:auto minmax(0,1fr);padding-top:clamp(90px,12vh,130px)}
+.trails-head{display:flex;justify-content:space-between;align-items:end;gap:32px;padding:0 var(--m)}
+.trails-head h2{font-size:clamp(2rem,1.2rem + 2.6vw,3.75rem)}
+.trails-head p{max-width:38ch;color:#c9d2c8}
+.track{display:flex;gap:24px;padding:clamp(24px,4vh,48px) var(--m) 72px;align-items:stretch;min-height:0;will-change:transform}
+.card{flex:0 0 clamp(280px,30vw,440px);height:auto;max-height:600px;position:relative;border-radius:var(--r);overflow:hidden;background:var(--forest-2)}
+.card img{transition:transform 1s var(--ease)}
+.card:hover img{transform:scale(1.05)}
+.card .info{position:absolute;left:0;right:0;bottom:0;padding:24px;background:rgba(10,22,16,.62)}
+.card h3{font-size:var(--t-lead);font-weight:700;letter-spacing:-.02em;line-height:1.1}
+.card .meta{display:flex;justify-content:space-between;margin-top:8px;font-size:var(--t-small);color:#d3dbd1}
+.card .tag{position:absolute;top:18px;left:18px;background:#fff;color:var(--ink);font-size:var(--t-small);font-weight:600;padding:6px 12px;border-radius:999px}
+.card.map{background:var(--on-dark);color:var(--ink)}
+.card.map img{object-fit:contain;padding:18px}
+.progress{position:absolute;left:var(--m);right:var(--m);bottom:32px;height:4px;border-radius:2px;background:var(--forest-2)}
+.progress i{display:block;height:100%;width:100%;background:var(--accent);transform-origin:left;transform:scaleX(0);border-radius:2px}
+
+.rooms{padding:clamp(110px,14vw,200px) var(--m) 0}
+.rooms-head{display:flex;justify-content:space-between;align-items:end;gap:32px}
+.rooms-head p{max-width:40ch}
+.rooms-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:56px}
+.room .ph{aspect-ratio:4/3;border-radius:var(--r);overflow:hidden}
+.room .ph img{transition:transform 1.2s var(--ease)}
+.room:hover .ph img{transform:scale(1.04)}
+.room h3{font-size:var(--t-lead);font-weight:700;letter-spacing:-.02em;margin-top:22px}
+.room p{margin-top:6px;max-width:46ch}
+.room ul{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.room li{background:var(--surface);border-radius:999px;padding:6px 14px;font-size:var(--t-small);font-weight:500}
+
+.book{margin-top:clamp(110px,14vw,200px);background:var(--forest);color:var(--on-dark);padding:clamp(90px,11vw,160px) var(--m);display:grid;grid-template-columns:5fr 6fr;gap:clamp(40px,6vw,96px);align-items:start}
+.book .lead{margin-top:24px;font-size:var(--t-lead);line-height:1.4;max-width:30ch}
+.perks{list-style:none;display:grid;gap:14px;margin-top:40px}
+.perks li{display:flex;gap:14px;align-items:baseline}
+.perks li::before{content:"";flex:0 0 10px;height:10px;border-radius:50%;background:var(--accent);transform:translateY(-1px)}
+.book .tel{display:inline-block;margin-top:40px;font-size:clamp(1.75rem,1.2rem + 2vw,3rem);font-weight:700;letter-spacing:-.03em;text-decoration:none}
+.book .tel:hover{color:#9fd8c9}
+.bk{background:var(--bg);color:var(--ink);border-radius:20px;padding:clamp(24px,3vw,40px);display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.bk h3{grid-column:1/3;font-size:var(--t-lead);font-weight:700;letter-spacing:-.02em}
+.bk label{display:grid;gap:6px;font-size:var(--t-small);font-weight:600}
+.bk input,.bk select{font:inherit;font-size:var(--t-body);padding:14px;border:0;background:var(--surface);color:var(--ink);border-radius:10px;width:100%}
+.bk .full{grid-column:1/3}
+.rooms-pick{grid-column:1/3;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.rooms-pick label{position:relative;cursor:pointer;background:var(--surface);border-radius:12px;padding:14px;transition:background .2s,color .2s}
+.rooms-pick input{position:absolute;opacity:0}
+.rooms-pick label:has(input:checked){background:var(--accent);color:#fff}
+.rooms-pick label:has(input:focus-visible){outline:3px solid var(--accent);outline-offset:2px}
+.rooms-pick span{font-weight:400;font-size:var(--t-small)}
+.sum{grid-column:1/3;display:grid;gap:8px;padding-top:6px}
+.sum div{display:flex;justify-content:space-between}
+.sum .tot{font-size:var(--t-lead);font-weight:700;padding-top:10px}
+.bk .btn{justify-content:center}
+dialog{margin:auto;border:0;padding:0;border-radius:20px;width:min(460px,92vw);box-shadow:0 30px 80px rgba(0,0,0,.35)}
+dialog::backdrop{background:rgba(8,18,13,.6)}
+.pay{padding:32px;display:grid;gap:14px}
+.pay h3{font-size:var(--t-lead);letter-spacing:-.02em}
+.pay label{display:grid;gap:6px;font-size:var(--t-small);font-weight:600}
+.pay input{font:inherit;padding:14px;border:0;background:var(--surface);border-radius:10px}
+.pay .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pay .demo{font-size:var(--t-small);color:var(--muted)}
+.pay .x{background:none;border:0;font:inherit;color:var(--muted);padding:8px;cursor:pointer}
+.pay .btn{justify-content:center}
+
+.reviews{padding:clamp(110px,14vw,200px) var(--m) 0;display:grid;grid-template-columns:4fr 8fr;gap:clamp(32px,6vw,96px)}
+.reviews .score{font-size:var(--t-giant);font-weight:700;letter-spacing:-.06em;line-height:.85;color:var(--accent)}
+.reviews .score + p{margin-top:16px}
+.quotes{display:grid;gap:56px}
+blockquote p{font-size:clamp(1.375rem,1rem + 1.2vw,2.25rem);line-height:1.25;letter-spacing:-.02em;font-weight:500}
+blockquote footer{margin-top:14px;color:var(--muted)}
+
+footer.site{margin-top:clamp(110px,14vw,200px);background:var(--ink);color:var(--bg);padding:clamp(60px,8vw,110px) var(--m) 32px;overflow:hidden}
+footer .big{font-size:clamp(3.5rem,15.5vw,17rem);font-weight:700;letter-spacing:-.06em;line-height:.85;white-space:nowrap}
+.foot-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin-top:56px}
+.foot-grid h3{font-size:var(--t-body);font-weight:600;margin-bottom:6px}
+.foot-grid p,.credits{color:#b7bfb8}
+.credits{font-size:var(--t-small);margin-top:56px}
+
+.rv{opacity:0;transform:translateY(28px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.rv.in{opacity:1;transform:none}
+.no-js .rv{opacity:1;transform:none}
+
+@media (max-width:860px){
+  .nav ul li:not(:last-child){display:none}
+  .intro h2,.intro .lead{grid-column:1/13}
+  .facts{grid-template-columns:1fr 1fr}
+  .cave-stats{display:none}
+  .cave-head{flex-direction:column;gap:14px}
+  .cave-head h2{position:relative;z-index:2}
+  .trails-head,.rooms-head{flex-direction:column;align-items:start}
+  .card{flex-basis:78vw;height:56vh}
+  .rooms-grid,.book,.reviews,.foot-grid{grid-template-columns:1fr}
+  .hero-foot p{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  .rv{opacity:1;transform:none;transition:none}
+  .scroll-cue::after{animation:none}
+}
+</style>
+</head>
+<body class="no-js">
+
+<nav class="nav" id="nav" aria-label="Principale">
+  <a class="mark" href="#top">Il Bivacco</a>
+  <ul>
+    <li><a href="#grotte">Grotte</a></li>
+    <li><a href="#sentieri">Sentieri</a></li>
+    <li><a href="#camere">Camere</a></li>
+    <li><a class="btn" href="#prenota">Prenota</a></li>
+  </ul>
+</nav>
+
+<header class="hero" id="top">
+  <div class="hero-stage">
+    <img class="hero-fallback" src="img/w-bosco.jpg" alt="Le pareti della Gola di Frasassi coperte di bosco" fetchpriority="high">
+    <canvas id="gl" aria-hidden="true"></canvas>
+    <div class="hero-shade"></div>
+    <div class="hero-title" id="heroTitle">
+      <h1 aria-label="Il Bivacco Frasassi"><span class="split">Il Bivacco</span></h1>
+      <p>Climbing &amp; trail running house · Gola di Frasassi</p>
+    </div>
+    <div class="hero-second" id="heroSecond"><p>Una casa di pietra nel castello di Pierosara, sopra la gola.</p></div>
+    <div class="hero-foot" id="heroFoot">
+      <p>A 3 km dalle Grotte di Frasassi. Dalla porta di casa parti a piedi verso falesie e sentieri.</p>
+      <span class="scroll-cue" aria-hidden="true"></span>
+      <a class="btn light" href="#prenota">Verifica le date</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="intro" id="casa" aria-labelledby="h-casa">
+    <h2 id="h-casa" class="rv">Il rifugio più vicino alle pareti di Frasassi</h2>
+    <p class="lead rv">Lorenzo è guida turistica e climber: ti dice quale falesia fa per il tuo livello, dove correre all'alba e dove mangiare la sera nel borgo.</p>
+    <div class="facts">
+      <div class="rv"><b>3 km</b>dalle Grotte di Frasassi, 5 minuti in auto o a piedi lungo il Parco</div>
+      <div class="rv"><b>5</b>posti letto in due camere, cucina e ingresso indipendente</div>
+      <div class="rv"><b>4,75</b>su 5 da 32 recensioni Airbnb, 4,4 su Tripadvisor</div>
+      <div class="rv"><b>10</b>anni di ospitalità per climber, runner e famiglie</div>
+    </div>
+  </section>
+
+  <section class="cave" id="grotte" aria-labelledby="h-grotte">
+    <div class="cave-stage">
+      <div class="cave-head">
+        <h2 id="h-grotte">Le Grotte di Frasassi</h2>
+        <p style="max-width:30ch">Scorri ed entra: il complesso carsico più grande d'Europa è a cinque minuti dal Bivacco.</p>
+      </div>
+      <div class="cave-img" id="caveImg"><img src="img/w-grotte.jpg" alt="Stalagmiti illuminate dentro le Grotte di Frasassi" loading="lazy"></div>
+      <div class="cave-dark" id="caveDark"></div>
+      <div class="cave-text" id="caveText">
+        <h3>Un mondo sotto la montagna</h3>
+        <p>Visita guidata tra stalattiti, laghetti di cristallo e la sala dell'Abisso Ancona. Lorenzo ti consiglia l'orario con meno gente.</p>
+      </div>
+      <div class="cave-stats" id="caveStats">
+        <div><b>5 min</b>dal Bivacco</div>
+        <div><b>14°C</b>tutto l'anno</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="trails" id="sentieri" aria-labelledby="h-sentieri">
+    <div class="trails-stage">
+      <div class="trails-head">
+        <h2 id="h-sentieri" class="rv">Falesie e sentieri dalla porta</h2>
+        <p class="rv">Le pareti di calcare della gola, i sentieri del Parco e i monumenti della valle. I tempi sono dal Bivacco.</p>
+      </div>
+      <div class="track" id="track">
+        <article class="card"><img src="img/w-gola.jpg" alt="Le pareti della Gola di Frasassi" loading="lazy"><span class="tag">Arrampicata</span><div class="info"><h3>Canyon di Frasassi</h3><div class="meta"><span>Sportiva, tutti i livelli</span><span>10 min</span></div></div></article>
+        <article class="card"><img src="img/arrampicata.jpg" alt="Climber su una parete di calcare" loading="lazy"><span class="tag">Arrampicata</span><div class="info"><h3>Foro degli Occhialoni</h3><div class="meta"><span>Sopra la gola</span><span>15 min</span></div></div></article>
+        <article class="card"><img src="img/trail.jpg" alt="Trail runner sul sentiero sopra la gola" loading="lazy"><span class="tag">Trail</span><div class="info"><h3>Sentiero dei Gradoni</h3><div class="meta"><span>Parte dal borgo</span><span>dalla porta</span></div></div></article>
+        <article class="card"><img src="img/roccia.jpg" alt="Calcare con segnavia rosso" loading="lazy"><span class="tag">Arrampicata</span><div class="info"><h3>Red Canyon</h3><div class="meta"><span>Gola della Rossa</span><span>25 min</span></div></div></article>
+        <article class="card"><img src="img/w-grotte2.jpg" alt="Interno delle Grotte di Frasassi" loading="lazy"><span class="tag">Da vedere</span><div class="info"><h3>Grotte di Frasassi</h3><div class="meta"><span>Visita guidata</span><span>5 min</span></div></div></article>
+        <article class="card"><img src="img/p3.jpg" alt="Abbazia di San Vittore delle Chiuse" loading="lazy"><span class="tag">Da vedere</span><div class="info"><h3>Abbazia di San Vittore</h3><div class="meta"><span>Romanico, XI secolo</span><span>8 min</span></div></div></article>
+        <article class="card map"><img src="img/p4.jpg" alt="Mappa illustrata delle falesie disegnata per gli ospiti" loading="lazy"><div class="info"><h3>La mappa del Bivacco</h3><div class="meta"><span>Te la diamo all'arrivo</span><span></span></div></div></article>
+      </div>
+      <div class="progress" aria-hidden="true"><i id="prog"></i></div>
+    </div>
+  </section>
+
+  <section class="rooms" id="camere" aria-labelledby="h-camere">
+    <div class="rooms-head">
+      <h2 id="h-camere" class="rv">Due camere di pietra</h2>
+      <p class="rv">In piazza della chiesa del castello, civico 1A. Si lascia l'auto alla torre e si sale a piedi per cinquanta metri.</p>
+    </div>
+    <div class="rooms-grid">
+      <article class="room rv"><div class="ph"><img src="img/p6.jpg" alt="Camera matrimoniale Cagliostro" loading="lazy"></div><h3>Camera Cagliostro</h3><p>Letto matrimoniale, travi a vista e muri in pietra. Per la coppia che arriva con corda e rinvii.</p><ul><li>2 ospiti</li><li>Matrimoniale</li><li>Vista valle</li></ul></article>
+      <article class="room rv"><div class="ph"><img src="img/p7.jpg" alt="Camera con letto singolo e letto a castello" loading="lazy"></div><h3>Camera con castello</h3><p>Un singolo e un letto a castello: perfetta per famiglie o per tutta la cordata.</p><ul><li>3 ospiti</li><li>Castello + singolo</li><li>Animali ammessi</li></ul></article>
+    </div>
+  </section>
+
+  <section class="book" id="prenota" aria-labelledby="h-prenota">
+    <div>
+      <h2 id="h-prenota" class="rv">Prenota il tuo soggiorno</h2>
+      <p class="lead rv">Scegli le date, vedi subito il prezzo e paga online in pochi secondi.</p>
+      <ul class="perks rv">
+        <li>Conferma immediata</li>
+        <li>Check-in dalle 15:00 con serratura smart</li>
+        <li>Consigli di Lorenzo su falesie e sentieri</li>
+      </ul>
+      <a class="tel rv" href="tel:+393311261545">331 126 1545</a>
+    </div>
+    <form class="bk rv" id="bk">
+      <h3>Le tue date</h3>
+      <label>Arrivo<input type="date" name="in" required></label>
+      <label>Partenza<input type="date" name="out" required></label>
+      <div class="rooms-pick" role="radiogroup" aria-label="Sistemazione">
+        <label><input type="radio" name="r" value="65" data-n="Camera Cagliostro" checked>Cagliostro<br><span>€65 / notte</span></label>
+        <label><input type="radio" name="r" value="60" data-n="Camera con castello">Castello<br><span>€60 / notte</span></label>
+        <label><input type="radio" name="r" value="110" data-n="Casa intera">Casa intera<br><span>€110 / notte</span></label>
+      </div>
+      <label class="full">Ospiti<select name="g"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option></select></label>
+      <div class="sum" aria-live="polite">
+        <div><span id="nights">Scegli le date</span><span id="sub"></span></div>
+        <div><span>Tassa di soggiorno</span><span id="tax">—</span></div>
+        <div class="tot"><span>Totale</span><span id="tot">—</span></div>
+      </div>
+      <button class="btn full" type="submit">Prenota e paga</button>
+    </form>
+  </section>
+  <dialog id="pay"><form class="pay" method="dialog">
+    <h3>Pagamento sicuro</h3>
+    <p id="payline"></p>
+    <label>Nome sulla carta<input autocomplete="off" placeholder="Mario Rossi" required></label>
+    <label>Numero carta<input autocomplete="off" inputmode="numeric" placeholder="4242 4242 4242 4242" required></label>
+    <div class="row"><label>Scadenza<input autocomplete="off" placeholder="12/28" required></label><label>CVC<input autocomplete="off" placeholder="123" required></label></div>
+    <p class="demo">Versione demo: nessun dato viene inviato e non avviene alcun addebito. Nel sito finale qui ci sarà Stripe.</p>
+    <button class="btn" value="ok">Paga</button>
+    <button class="x" value="cancel" formnovalidate>Annulla</button>
+  </form></dialog>
+
+  <section class="reviews" aria-labelledby="h-ospiti">
+    <div>
+      <h2 id="h-ospiti" class="rv">Chi è già passato</h2>
+      <div class="score rv" style="margin-top:40px">4,75</div>
+      <p class="rv">su 5, da 32 recensioni Airbnb</p>
+    </div>
+    <div class="quotes">
+      <blockquote class="rv"><p>«Lorenzo è la persona giusta per consigliarti la falesia adatta al tuo livello.»</p><footer>Catherine, climber · Airbnb, luglio 2026</footer></blockquote>
+      <blockquote class="rv"><p>«Un'oasi di pace, natura e bellezza, a pochi minuti dalle grotte.»</p><footer>Ospite · Tripadvisor</footer></blockquote>
+    </div>
+  </section>
+
+  <footer class="site">
+    <div class="big" aria-hidden="true">Il Bivacco</div>
+    <div class="foot-grid">
+      <div><h3>Dove siamo</h3><p>Pierosara 1A, 60040 Genga (AN)<br>Uscita SS76 Sassoferrato</p></div>
+      <div><h3>Contatti</h3><p><a href="tel:+393311261545">331 126 1545</a><br><a href="https://wa.me/393428716618">WhatsApp 342 871 6618</a></p></div>
+      <div><h3>Struttura</h3><p>B&amp;B Il Bivacco Frasassi<br>CIR 042020-BeB-00004</p></div>
+    </div>
+    <p class="credits">Foto: "Bosco di Frasassi Ancona gola monti e boschi" di Claudio.stanco, CC BY-SA 3.0; "Gola di Frasassi" di Terensky, CC BY 3.0; "Grotte di Frasassi 04" di Superchilum, CC BY-SA 4.0; "L'interno delle grotte di Frasassi" di Federica Cidale, CC BY-SA 4.0 — via Wikimedia Commons. Demo di PuntoDue Studio.</p>
+  </footer>
+</main>
+
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"}}</script>
+<script type="module">
+import * as THREE from 'three';
+document.body.classList.remove('no-js');
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
+const prog=el=>{const r=el.getBoundingClientRect();return clamp(-r.top/(r.height-innerHeight));};
+const ease=t=>1-Math.pow(1-t,3);
+
+const split=document.querySelector('.split');
+split.innerHTML=[...split.textContent].map(c=>`<span class="ch">${c===' '?'&nbsp;':c}</span>`).join('');
+const chars=[...split.querySelectorAll('.ch')];
+
+/* HERO WebGL: foto reale con profondità, nebbia e zoom dentro la gola */
+const canvas=document.getElementById('gl');
+const renderer=new THREE.WebGLRenderer({canvas,antialias:false});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+const scene=new THREE.Scene(), cam=new THREE.OrthographicCamera(-1,1,1,-1,0,1);
+canvas.style.opacity=0; canvas.style.transition='opacity 1.2s';
+const u={uTex:{value:null},uP:{value:0},uT:{value:0},uM:{value:new THREE.Vector2()},uRes:{value:new THREE.Vector2(1,1)},uImg:{value:1.33}};
+const tex=new THREE.TextureLoader().load('img/w-bosco.jpg',t=>{u.uImg.value=t.image.width/t.image.height;canvas.style.opacity=1;});
+tex.colorSpace=THREE.SRGBColorSpace; tex.minFilter=THREE.LinearFilter; u.uTex.value=tex;
+scene.add(new THREE.Mesh(new THREE.PlaneGeometry(2,2),new THREE.ShaderMaterial({uniforms:u,
+vertexShader:`varying vec2 v;void main(){v=uv;gl_Position=vec4(position,1.);}`,
+fragmentShader:`
+precision highp float;varying vec2 v;uniform sampler2D uTex;uniform float uP,uT,uImg;uniform vec2 uM,uRes;
+float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+1.),f.x),f.y);}
+float fbm(vec2 p){float s=0.,a=.5;for(int i=0;i<5;i++){s+=a*n(p);p*=2.02;a*=.5;}return s;}
+void main(){
+  float sa=uRes.x/uRes.y; vec2 uv=v-.5;
+  if(sa>uImg) uv.y*=uImg/sa; else uv.x*=sa/uImg;
+  float depth=clamp(1.-smoothstep(.15,.75,v.y)+abs(v.x-.5)*.6,0.,1.);
+  float zoom=1.+uP*.55*(.55+depth*.9);
+  uv/=zoom; uv+=uM*.018*depth; uv.y+=uP*.05;
+  vec3 col=texture2D(uTex,uv+.5).rgb;
+  float fog=fbm(vec2(v.x*3.+uT*.05,v.y*2.-uT*.03))*smoothstep(.85,.2,v.y);
+  col=mix(col,vec3(.93,.95,.93),fog*(.18+uP*.5));
+  col*=1.-.35*length(v-.5);
+  col+=(h(v*uRes+uT)-.5)*.03;
+  gl_FragColor=vec4(col,1.);
+}`})));
+function size(){renderer.setSize(innerWidth,innerHeight,false);u.uRes.value.set(innerWidth,innerHeight);}
+addEventListener('resize',size);size();
+const mouse=new THREE.Vector2();
+addEventListener('pointermove',e=>mouse.set(e.clientX/innerWidth-.5,e.clientY/innerHeight-.5));
+
+const hero=document.querySelector('.hero'), title=document.getElementById('heroTitle'), second=document.getElementById('heroSecond'), foot=document.getElementById('heroFoot'), nav=document.getElementById('nav');
+const cave=document.getElementById('grotte'), caveImg=document.getElementById('caveImg'), caveDark=document.getElementById('caveDark'), caveText=document.getElementById('caveText'), caveStats=document.getElementById('caveStats'), caveImgIn=caveImg.querySelector('img');
+const trails=document.getElementById('sentieri'), track=document.getElementById('track'), bar=document.getElementById('prog');
+function setTrackHeight(){trails.style.setProperty('--track-h',(track.scrollWidth-innerWidth+innerHeight*1.4)+'px');}
+addEventListener('resize',setTrackHeight); addEventListener('load',setTrackHeight); setTrackHeight();
+
+let hp=0,cs=0,ts=0; const caveHead=document.querySelector('.cave-head');
+function frame(t){
+  requestAnimationFrame(frame);
+  hp+=(prog(hero)-hp)*(reduce?1:.08);
+  nav.classList.toggle('solid',scrollY>hero.offsetHeight-80);
+  if(hero.getBoundingClientRect().bottom>0){
+    u.uP.value=hp; u.uT.value=t*.001; u.uM.value.lerp(mouse,.05);
+    renderer.render(scene,cam);
+    if(!reduce){
+      chars.forEach((c,i)=>{const k=clamp(hp*3.2-i*.06);c.style.transform=`translateY(${-ease(k)*60}%)`;c.style.opacity=1-k;});
+      title.querySelector('p').style.opacity=1-clamp(hp*4);
+      second.style.opacity=clamp((hp-.38)*5)*(1-clamp((hp-.85)*7));
+      second.style.transform=`translateY(${(1-clamp((hp-.38)*5))*30}px)`;
+      foot.style.opacity=1-clamp(hp*5);
+    }
+  }
+  cs+=(prog(cave)-cs)*(reduce?1:.1); ts+=(prog(trails)-ts)*(reduce?1:.1);
+  const c=cs, k=ease(clamp(c*1.6)), mob=innerWidth<860;
+  const ix=32*(1-k)*(mob?.4:1), iy=6*(1-k), it=(mob?36:40)*(1-k), rr=50*(1-k);
+  caveHead.style.opacity=1-clamp(c*5); caveHead.style.transform=`translateY(${-clamp(c*5)*40}px)`;
+  caveImg.style.clipPath=`inset(${it}% ${ix}% ${iy}% ${ix}% round ${rr}% ${rr}% 0 0 / ${rr*.8}% ${rr*.8}% 0 0)`;
+  caveImgIn.style.transform=`scale(${1.3-k*.3})`;
+  const tk=clamp((c-.55)*4);
+  caveDark.style.opacity=tk; caveText.style.opacity=tk; caveText.style.transform=`translateY(${(1-tk)*30}px)`; caveStats.style.opacity=clamp((c-.65)*4);
+  const s=ts;
+  track.style.transform=`translateX(${-s*(track.scrollWidth-innerWidth)}px)`;
+  bar.style.transform=`scaleX(${s})`;
+}
+requestAnimationFrame(frame);
+
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;
+  const sib=[...e.target.parentElement.children].filter(n=>n.classList.contains('rv'));
+  e.target.style.transitionDelay=sib.indexOf(e.target)*80+'ms'; e.target.classList.add('in'); io.unobserve(e.target);}),{threshold:.12});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+
+const bk=document.getElementById('bk'), fmt=n=>'€'+n.toLocaleString('it-IT');
+bk.in.min=bk.out.min=new Date().toISOString().slice(0,10);
+let total=0;
+const room=()=>bk.querySelector('input[name=r]:checked');
+function calc(){const n=Math.round((new Date(bk.out.value)-new Date(bk.in.value))/864e5);
+  if(!(n>0)){total=0;['sub','tax','tot'].forEach(i=>document.getElementById(i).textContent='—');document.getElementById('nights').textContent='Scegli le date';return;}
+  const r=+room().value, sub=n*r, tax=n*bk.g.value*1.5; total=sub+tax;
+  document.getElementById('nights').textContent=`${n} ${n>1?'notti':'notte'} × ${fmt(r)}`;
+  document.getElementById('sub').textContent=fmt(sub);document.getElementById('tax').textContent=fmt(tax);document.getElementById('tot').textContent=fmt(total);}
+bk.addEventListener('input',calc); bk.addEventListener('change',calc);
+const dlg=document.getElementById('pay');
+bk.addEventListener('submit',e=>{e.preventDefault();calc();if(!total){bk.out.focus();return;}
+  document.getElementById('payline').textContent=`${room().dataset.n}, dal ${bk.in.value} al ${bk.out.value}, ${bk.g.value} ospiti. Totale ${fmt(total)}`;dlg.showModal();});
+dlg.addEventListener('close',()=>{if(dlg.returnValue==='ok')bk.innerHTML=`<div class="full"><h3 style="font-size:var(--t-lead)">Prenotazione confermata</h3><p style="margin-top:8px">Pagamento demo di ${fmt(total)} riuscito. Lorenzo ti scriverà su WhatsApp con le indicazioni per arrivare.</p></div>`;});
+</script>
+</body>
+</html>
